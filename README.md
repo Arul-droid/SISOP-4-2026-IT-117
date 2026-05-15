@@ -403,7 +403,7 @@ static int kenz_open(const char *path, struct fuse_file_info *fi)
 
 ### 1. Compile Program
 
-![Compile kenz_rescue.c](img/soal1_compile.png)
+![assets/soal1/Compile kenz_rescue.c.png](<assets/soal1/Compile kenz_rescue.c.png>)
 
 Menampilkan perintah compile `kenz_rescue.c` menggunakan `gcc` dengan flag FUSE, dan output binary `kenz_rescue` berhasil terbuat tanpa error maupun warning.
 
@@ -416,7 +416,7 @@ ls
 
 ### 2. Mount FUSE
 
-![Mount FUSE](img/soal1_mount.png)
+![assets/soal1/Mount_FUSE.png](assets/soal1/Mount_FUSE.png)
 
 Menampilkan perintah `./kenz_rescue amba_files mnt` berhasil dijalankan, dan verifikasi dengan `mountpoint mnt` menunjukkan `mnt is a mountpoint`.
 
@@ -429,7 +429,7 @@ mountpoint mnt
 
 ### 3. ls mnt/ — 8 Entry
 
-![ls mnt/](img/soal1_ls_mnt.png)
+![assets/soal1/ls mnt.png](<assets/soal1/ls mnt.png>)
 
 Menampilkan output `ls mnt/` yang berisi delapan entry: `1.txt` sampai `7.txt` dan `tujuan.txt`. Membuktikan passthrough berhasil dan file virtual ter-inject.
 
@@ -441,7 +441,7 @@ ls mnt/
 
 ### 4. ls amba_files/ — 7 Entry
 
-![ls amba_files/](img/soal1_ls_amba.png)
+![assets/soal1/ls amba_files.png](<assets/soal1/ls amba_files.png>)
 
 Menampilkan output `ls amba_files/` yang hanya berisi tujuh entry (`1.txt`–`7.txt`), membuktikan `tujuan.txt` tidak ada secara fisik di source directory.
 
@@ -453,7 +453,7 @@ ls amba_files/
 
 ### 5. cat mnt/1.txt vs cat amba_files/1.txt
 
-![Passthrough identik](img/soal1_cat_passthrough.png)
+![assets/soal1/Passthrough_identik.png](assets/soal1/Passthrough_identik.png)
 
 Menampilkan output `cat mnt/1.txt` dan `cat amba_files/1.txt` yang identik, membuktikan passthrough bekerja dengan benar.
 
@@ -466,7 +466,7 @@ cat amba_files/1.txt
 
 ### 6. Diff Loop — Semua File OK
 
-![Diff loop](img/soal1_diff_loop.png)
+![assets/soal1/Diff_loop.png](assets/soal1/Diff_loop.png)
 
 Menampilkan hasil loop diff untuk semua 7 file yang semuanya menghasilkan output `N.txt OK`, membuktikan setiap file byte-identical antara `mnt/` dan `amba_files/`.
 
@@ -480,7 +480,7 @@ done
 
 ### 7. cat mnt/tujuan.txt
 
-![cat tujuan.txt](img/soal1_cat_tujuan.png)
+![assets/soal1/cat_tujuan.png](assets/soal1/cat_tujuan.png)
 
 Menampilkan output `cat mnt/tujuan.txt` dengan format `Tujuan Mas Amba: <koordinat>`, membuktikan konten dibangkitkan on-the-fly dari fragmen `KOORD:` di ketujuh file.
 
@@ -492,7 +492,7 @@ cat mnt/tujuan.txt
 
 ### 8. stat mnt/tujuan.txt
 
-![stat tujuan.txt](img/soal1_stat_tujuan.png)
+![assets/soal1/stat_tujuan.png](assets/soal1/stat_tujuan.png)
 
 Menampilkan output `stat mnt/tujuan.txt` yang menunjukkan `Blocks: 0`, timestamp `1970-01-01`, dan ukuran (`Size`) konsisten dengan output `wc -c mnt/tujuan.txt`, membuktikan file tidak memiliki keberadaan fisik di disk.
 
@@ -505,7 +505,7 @@ wc -c mnt/tujuan.txt
 
 ### 9. Unmount
 
-![Unmount](img/soal1_unmount.png)
+![assets/soal1/Unmount.png](assets/soal1/Unmount.png)
 
 Menampilkan perintah `fusermount -u mnt` berhasil, diikuti verifikasi `mountpoint mnt` yang menunjukkan `mnt is not a mountpoint`.
 
